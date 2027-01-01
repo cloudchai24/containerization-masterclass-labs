@@ -1,0 +1,26 @@
+# The robot: for every new commit on main, run ship.sh on a clean machine. Checked with actionlint. NOT run on GitHub yet.
+name: release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write          # this job may put images on the shelf
+    env:
+      SHELF: ghcr.io/${{ github.repository_owner }}   # must be lower case
+    steps:
+      - name: Get a clean copy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - name: Open the shelf
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550   # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build, test, scan, publish
+        run: sh ship.sh

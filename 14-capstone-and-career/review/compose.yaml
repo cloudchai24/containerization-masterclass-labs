@@ -1,0 +1,14 @@
+# For "Your turn": would you let this go live? Do not start it.
+services:
+  web:
+    image: notes:latest
+    privileged: true
+    ports: ["443:8000"]
+    environment:
+      DB_PASSWORD: tiger123
+
+  db:
+    image: postgres:latest
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_PASSWORD: tiger123

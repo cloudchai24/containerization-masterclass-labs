@@ -17,6 +17,7 @@ The labs of the CloudChai course "Containerization Masterclass: Docker from zero
 | 11 | [Run a Docker server](11-run-a-docker-server/) | A full disk, log limits, an alert and an upgrade | m11 |
 | 12 | [Pipelines and delivery](12-pipelines-and-delivery/) | Name, test, scan and deploy a version, with a way back | m12 |
 | 13 | [Troubleshooting and performance](13-troubleshooting-and-performance/) | Three faults in one evening, from the symptom to the cause | m12, m13 |
+| 14 | [Capstone and career](14-capstone-and-career/) | Build a small library app, ship it, break it, and bring it back | not needed |
 
 ## Before you start
 - You know basic Linux commands, and Docker works: `docker version` shows a Client and a Server.

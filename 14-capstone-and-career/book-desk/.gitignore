@@ -1,0 +1,5 @@
+secrets/
+*.sql
+root.crt
+scan-me.tar
+__pycache__/
