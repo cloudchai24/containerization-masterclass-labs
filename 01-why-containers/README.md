@@ -61,7 +61,7 @@ The first command may say none of those packages are installed. That is fine.
 8. Clean up: `docker rm -f trace-demo`.
 
 ## Chai Counter (preview only, no setup yet)
-Module 1 only introduces the app. To see it run now: clone the repository, `git checkout m01`, `docker compose up -d --build`, open http://localhost:8080. Stop with `docker compose down`. Delete the data too with `docker compose down -v`.
+Module 1 only introduces the app. To see it run now: make the Chai Counter folder (see [chai-counter](../chai-counter/)), `git checkout m01`, `docker compose up -d --build`, open http://localhost:8080. Stop with `docker compose down`. Delete the data too with `docker compose down -v`.
 
 ## Check yourself
 - What is the parent process of a container's main process?

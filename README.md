@@ -16,14 +16,20 @@ The labs of the CloudChai course "Containerization Masterclass: Docker from zero
 | 10 | [Container security](10-container-security/) | Play the intruder, lock every container, scan the image | m09, m10 |
 | 11 | [Run a Docker server](11-run-a-docker-server/) | A full disk, log limits, an alert and an upgrade | m11 |
 | 12 | [Pipelines and delivery](12-pipelines-and-delivery/) | Name, test, scan and deploy a version, with a way back | m12 |
+| 13 | [Troubleshooting and performance](13-troubleshooting-and-performance/) | Three faults in one evening, from the symptom to the cause | m12, m13 |
 
 ## Before you start
 - You know basic Linux commands, and Docker works: `docker version` shows a Client and a Server.
-- Many labs use **Chai Counter**, the small tea shop app of this course. It is a separate repository, with one tag for each module. Put both folders beside each other:
+- Many labs use **Chai Counter**, the small tea shop app of this course. All its versions are in [chai-counter](chai-counter/). Make your own working copy once, beside this folder:
+
+```bash
+git clone https://github.com/cloudchai24/containerization-masterclass-labs.git
+sh containerization-masterclass-labs/chai-counter/make.sh
+```
 
 ```text
 my-folder/
-  chai-counter/                        the app:  git checkout TAG
+  chai-counter/                        your copy of the app:  git checkout TAG
   containerization-masterclass-labs/   this folder
 ```
 
