@@ -1,0 +1,72 @@
+name: chai-counter
+
+services:
+  proxy:
+    image: caddy:2-alpine
+    ports:
+      - "8443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+
+  web:
+    build: ./web
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/var/cache/nginx, /run]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build: ./api
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      DATABASE_URL: postgresql://chai@db:5432/chai
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      REDIS_URL: redis://cache:6379/0
+    secrets:
+      - db_password
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 3s
+      retries: 10
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: chai
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_DB: chai
+    secrets:
+      - db_password
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "chai"]
+      interval: 3s
+      retries: 10
+
+  cache:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 10
+
+volumes:
+  dbdata:
+  caddydata:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt

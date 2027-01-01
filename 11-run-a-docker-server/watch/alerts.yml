@@ -1,0 +1,11 @@
+groups:
+  - name: server
+    rules:
+      - alert: DiskAlmostFull
+        expr: >
+          container_fs_usage_bytes{id="/", device=~"/dev/.*"}
+          / container_fs_limit_bytes{id="/", device=~"/dev/.*"}
+          > 0.8
+        for: 1m
+        annotations:
+          action: "Find what is growing: sudo du -h -d 1 /var/lib/docker"

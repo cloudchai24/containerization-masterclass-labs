@@ -1,0 +1,9 @@
+# Extra, not in the video: Grafana draws the numbers. Start it with
+#   docker compose -f compose.yaml -f compose.grafana.yaml up -d
+services:
+  grafana:
+    image: grafana/grafana:13.4.1
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./grafana-datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
