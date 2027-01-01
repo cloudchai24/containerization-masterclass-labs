@@ -1,0 +1,3 @@
+mirrors:
+  "shelf:5000":
+    endpoint: ["http://shelf:5000"]

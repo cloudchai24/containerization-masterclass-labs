@@ -1,0 +1,7 @@
+.git
+.github
+secrets
+tests
+*.sql
+*.md
+__pycache__

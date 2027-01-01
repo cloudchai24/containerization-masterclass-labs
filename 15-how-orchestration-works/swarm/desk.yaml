@@ -1,0 +1,32 @@
+# The library app for a swarm. Almost the Compose file that you know. New: the three lines under "deploy".
+services:
+  app:
+    image: shelf:5000/book-desk:1
+    ports: ["8080:8000"]
+    environment:
+      DATABASE_URL: postgresql://desk@db:5432/desk
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health', timeout=4)"]
+      interval: 5s
+      retries: 3
+      start_period: 40s
+    deploy:
+      replicas: 3
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: desk
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - loans:/var/lib/postgresql/data
+
+volumes:
+  loans:
+
+secrets:
+  db_password:
+    file: ./db_password.txt      # a practice password

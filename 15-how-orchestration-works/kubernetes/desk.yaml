@@ -1,0 +1,56 @@
+# The library app for Kubernetes. The same wish as in the swarm: three copies of the app.
+apiVersion: apps/v1
+kind: Deployment              # the wish: what, and how many
+metadata: { name: desk }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: desk } }
+  template:                   # the pod: one copy
+    metadata: { labels: { app: desk } }
+    spec:
+      containers:
+        - name: app
+          image: shelf:5000/book-desk:1
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: DATABASE_URL, value: "postgresql://desk@db:5432/desk" }
+            - { name: DB_PASSWORD_FILE, value: /run/login/db_password }
+          volumeMounts: [{ name: login, mountPath: /run/login, readOnly: true }]
+          readinessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 3 }
+      volumes: [{ name: login, secret: { secretName: login } }]
+---
+apiVersion: v1
+kind: Service                 # one fixed name and address, in front of all pods
+metadata: { name: desk }
+spec:
+  type: NodePort
+  selector: { app: desk }
+  ports: [{ port: 8000, nodePort: 30080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: db }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: db } }
+  template:
+    metadata: { labels: { app: db } }
+    spec:
+      containers:
+        - name: db
+          image: postgres:17-alpine
+          env:
+            - { name: POSTGRES_USER, value: desk }
+            - { name: POSTGRES_PASSWORD_FILE, value: /run/login/db_password }
+          volumeMounts: [{ name: login, mountPath: /run/login, readOnly: true }]
+      volumes: [{ name: login, secret: { secretName: login } }]   # no storage here: this is only for practice
+---
+apiVersion: v1
+kind: Service
+metadata: { name: db }
+spec: { selector: { app: db }, ports: [{ port: 5432 }] }
+---
+apiVersion: v1
+kind: Secret
+metadata: { name: login }
+stringData: { db_password: library-1515 }                         # a practice password
